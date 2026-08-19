@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo giá Wave Agent — Hệ thống quản lý sản xuất | Wave AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2A47;
+    --navy-2:#123A63;
+    --blue:#1B4F8C;
+    --blue-light:#2E7BC4;
+    --gold:#B8863B;
+    --gold-light:#D9A857;
+    --red:#B23B3B;
+    --paper:#F5F7FB;
+    --surface:#FFFFFF;
+    --ink:#182233;
+    --muted:#5B6577;
+    --muted-2:#8A93A6;
+    --line:#E1E6EE;
+    --line-soft:#EDF0F5;
+    --radius:14px;
+    --shadow: 0 1px 2px rgba(14,42,71,.04), 0 8px 24px rgba(14,42,71,.06);
+    --shadow-lg: 0 12px 40px rgba(14,42,71,.14);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Be Vietnam Pro',sans-serif;
+    margin:0;
+    color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  p{margin:0;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  /* ---------- TOPBAR ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--maxw);margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:baseline;gap:8px;font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:19px;color:var(--navy);}
+  .brand span{color:var(--blue-light);}
+  .brand small{font-family:'Inter',sans-serif;font-weight:500;font-size:11px;color:var(--muted-2);letter-spacing:.03em;margin-left:6px;}
+  nav.primary-nav{display:flex;gap:28px;}
+  nav.primary-nav a{
+    font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;
+    padding:6px 2px;border-bottom:2px solid transparent;transition:.2s;
+  }
+  nav.primary-nav a:hover, nav.primary-nav a.active{color:var(--navy);border-color:var(--gold);}
+  .topbar-actions{display:flex;align-items:center;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    padding:10px 18px;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;transition:.2s;white-space:nowrap;
+  }
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--blue);}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--navy);}
+  .btn-ghost:hover{border-color:var(--navy);}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-toggle span{display:block;width:22px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 40px;position:relative;overflow:hidden;}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(700px 400px at 82% -10%, rgba(46,123,196,.10), transparent 60%),
+      radial-gradient(500px 300px at -5% 30%, rgba(184,134,59,.08), transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12.5px;
+    letter-spacing:.08em;color:var(--gold);text-transform:uppercase;
+    background:#FBF3E7;border:1px solid #F0DFC0;padding:6px 14px;border-radius:999px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(40px,6vw,64px);font-weight:900;line-height:1.02;letter-spacing:-0.02em;
+  }
+  .hero h1 em{font-style:normal;color:var(--blue-light);}
+  .hero .subtitle{
+    font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:clamp(17px,2vw,21px);
+    color:var(--blue);margin-top:16px;
+  }
+  .hero .lede{margin-top:18px;color:var(--muted);font-size:16.5px;max-width:52ch;line-height:1.7;}
+
+  .info-cards{display:flex;flex-direction:column;gap:16px;}
+  .info-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);position:relative;
+  }
+  .info-card.from{border-left:4px solid var(--blue-light);}
+  .info-card.to{border-left:4px solid var(--gold);}
+  .info-card .tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.06em;
+    color:var(--muted-2);text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .info-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;}
+  .info-card dt{font-size:13px;color:var(--muted);font-weight:500;}
+  .info-card dd{margin:0;font-size:13.5px;font-weight:600;color:var(--ink);}
+  .info-card dd.placeholder{font-weight:400;color:var(--muted-2);border-bottom:1px dashed var(--line);}
+
+  /* ---------- PROCESS FLOW SIGNATURE ---------- */
+  .flow{margin-top:56px;}
+  .flow-track{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--navy);border-radius:18px;padding:30px 28px;
+    box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+  }
+  .flow-track::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg, rgba(46,123,196,.25), transparent 55%);
+    pointer-events:none;
+  }
+  .flow-step{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;flex:1;min-width:0;}
+  .flow-icon{
+    width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);
+    border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;
+    color:#fff;flex-shrink:0;
+  }
+  .flow-icon svg{width:22px;height:22px;}
+  .flow-label{font-size:12px;font-weight:600;color:#EAF1FB;text-align:center;line-height:1.3;white-space:nowrap;}
+  .flow-connector{flex:0 0 auto;width:100%;max-width:60px;height:1px;background:repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 6px, transparent 6px 12px);margin:0 2px;position:relative;top:-19px;}
+
+  /* ---------- TRUST PILLARS (hero) ---------- */
+  .pillars{
+    margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .pillar{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow);
+  }
+  .pillar .picon{
+    flex-shrink:0;width:36px;height:36px;border-radius:9px;background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pillar .picon svg{width:18px;height:18px;color:var(--gold-light);}
+  .pillar h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .pillar p{font-size:12.8px;color:var(--muted);line-height:1.55;}
+
+  /* ---------- COMPARISON TABLE ---------- */
+  .compare-scroll{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;}
+  .compare-hint{display:none;font-size:12px;color:var(--muted-2);margin-top:10px;font-style:italic;}
+  table.compare{width:100%;min-width:720px;border-collapse:collapse;background:var(--surface);}
+  table.compare th{padding:16px 20px;text-align:left;font-size:13px;font-weight:700;}
+  table.compare th.crit{background:var(--paper);color:var(--navy);width:22%;}
+  table.compare th.saas{background:#EEF1F5;color:var(--muted);}
+  table.compare th.wave{background:var(--navy);color:#fff;}
+  table.compare td{padding:16px 20px;font-size:14px;line-height:1.55;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  table.compare tr:last-child td{border-bottom:none;}
+  table.compare td.crit{font-weight:700;color:var(--navy);background:var(--paper);font-size:13.5px;}
+  table.compare td.saas{color:var(--muted);}
+  table.compare td.wave{color:var(--ink);background:#F5F9FF;font-weight:500;}
+  .compass{
+    margin-top:28px;background:var(--navy);border-radius:var(--radius);padding:28px 30px;color:#fff;
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  }
+  .compass .lead{grid-column:1/-1;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px;}
+  .compass .case{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px;}
+  .compass .case .tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--gold-light);text-transform:uppercase;margin-bottom:8px;display:block;}
+  .compass .case p{font-size:13.5px;color:#DCE7F5;line-height:1.6;}
+
+  .future-block{
+    margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;box-shadow:var(--shadow);
+  }
+  .future-block h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .future-block > p{font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+  .future-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .future-tags span{
+    font-size:13px;font-weight:500;color:var(--blue);background:var(--paper);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:76px 0;}
+  section.alt{background:var(--surface);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
+  .section-head{max-width:720px;margin-bottom:40px;}
+  .kicker{
+    display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  }
+  .kicker .num{
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;color:var(--gold);
+    background:#FBF3E7;border:1px solid #F0DFC0;border-radius:8px;padding:4px 10px;
+  }
+  .kicker .rule{flex:1;height:1px;background:var(--line);}
+  .section-head h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-0.015em;}
+  .section-head p{margin-top:14px;color:var(--muted);font-size:16px;max-width:66ch;line-height:1.7;}
+
+  /* ---------- PROBLEM / SOLUTION ---------- */
+  .pain-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .pain-row{
+    display:grid;grid-template-columns:1fr 1fr 130px;gap:28px;
+    padding:26px 4px;border-bottom:1px solid var(--line);align-items:start;
+  }
+  .pain-row .col-label{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:var(--muted-2);
+    text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:none;
+  }
+  .pain-row .problem{color:var(--muted);font-size:15px;line-height:1.65;position:relative;padding-left:22px;}
+  .pain-row .problem::before{content:"✕";position:absolute;left:0;top:1px;color:var(--red);font-weight:700;font-size:13px;}
+  .pain-row .solution{color:var(--ink);font-size:15px;line-height:1.65;font-weight:500;position:relative;padding-left:22px;}
+  .pain-row .solution::before{content:"✓";position:absolute;left:0;top:1px;color:var(--blue-light);font-weight:700;font-size:13px;}
+  .pain-row .module{
+    align-self:center;justify-self:end;text-align:right;
+  }
+  .module-chip{
+    display:inline-block;font-size:12px;font-weight:600;color:var(--blue);
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  }
+
+  /* ---------- PACKAGES ---------- */
+  .packages{display:flex;flex-direction:column;gap:18px;}
+  .package{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .package-head{
+    background:linear-gradient(135deg,var(--navy) 0%, var(--navy-2) 100%);
+    color:#fff;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .package-head .left{display:flex;align-items:center;gap:18px;}
+  .package-num{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:var(--navy);
+    background:var(--gold-light);width:46px;height:46px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .package-head h3{color:#fff;font-size:19px;font-weight:800;}
+  .package-head .tagline{font-size:13.5px;color:#B9CBE3;margin-top:4px;font-weight:400;font-family:'Inter',sans-serif;font-style:italic;}
+  .package-price{text-align:right;flex-shrink:0;}
+  .package-price .amount{font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:24px;color:#fff;}
+  .package-price .vat{font-size:11.5px;color:#9FB4D0;}
+  .package-body{padding:22px 28px;background:var(--paper);}
+  .package-body ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;}
+  .package-body li{
+    font-size:14.5px;color:var(--ink);line-height:1.55;position:relative;padding-left:20px;
+  }
+  .package-body li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--blue-light);}
+
+  /* ---------- INVESTMENT ---------- */
+  .invest-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start;}
+  table.finance{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  table.finance th{
+    background:var(--navy);color:#fff;text-align:left;font-size:12.5px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.03em;padding:14px 18px;
+  }
+  table.finance td{padding:15px 18px;font-size:14.5px;border-bottom:1px solid var(--line-soft);}
+  table.finance tr:last-child td{border-bottom:none;}
+  table.finance td.num{text-align:right;font-family:'Be Vietnam Pro',sans-serif;font-weight:600;}
+  table.finance tr.subtotal td{font-weight:700;background:#F8FAFC;}
+  table.finance tr.discount td{color:var(--red);font-weight:600;background:#FCF1F1;}
+  table.finance tr.total td{
+    background:var(--navy);color:#fff;font-weight:800;font-size:16px;padding:18px;
+  }
+  table.finance tr.total td.num{color:var(--gold-light);font-size:19px;}
+  th.right, td.right{text-align:right;}
+
+  .summary-card{
+    position:sticky;top:96px;
+    background:linear-gradient(160deg,var(--navy),var(--navy-2));
+    border-radius:18px;padding:30px 28px;color:#fff;box-shadow:var(--shadow-lg);
+  }
+  .summary-card .label{font-size:12px;color:#9FB4D0;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+  .summary-card .big{font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:34px;color:#fff;margin-top:8px;line-height:1.1;}
+  .summary-card .sub{font-size:12.5px;color:#B9CBE3;margin-top:6px;}
+  .summary-card hr{border:none;border-top:1px solid rgba(255,255,255,.15);margin:22px 0;}
+  .summary-card .row{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;color:#DCE7F5;}
+  .summary-card .row b{color:#fff;}
+  .summary-card .badge{
+    display:inline-flex;align-items:center;gap:6px;margin-top:20px;
+    background:rgba(184,134,59,.2);border:1px solid rgba(217,168,87,.4);color:var(--gold-light);
+    font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;
+  }
+
+  .addon-wrap{margin-top:44px;}
+  table.addons{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  table.addons th{background:var(--paper);color:var(--navy);text-align:left;font-size:12.5px;font-weight:700;padding:13px 18px;border-bottom:2px solid var(--line);}
+  table.addons td{padding:14px 18px;font-size:14px;border-bottom:1px solid var(--line-soft);color:var(--muted);}
+  table.addons tr:last-child td{border-bottom:none;}
+  table.addons td.price{color:var(--navy);font-weight:600;white-space:nowrap;}
+
+  .support-note{
+    margin-top:32px;background:#FBF3E7;border:1px solid #F0DFC0;border-radius:var(--radius);
+    padding:22px 26px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .support-note .icon{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--gold-light);display:flex;align-items:center;justify-content:center;}
+  .support-note .icon svg{width:18px;height:18px;color:var(--navy);}
+  .support-note p{font-size:14.5px;color:#6B5730;line-height:1.65;}
+  .support-note b{color:var(--navy);}
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{position:relative;}
+  .roadmap-track{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+  .roadmap-track::before{
+    content:"";position:absolute;top:22px;left:6%;right:6%;height:2px;
+    background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);
+  }
+  .stage{padding:0 12px;position:relative;}
+  .stage-dot{
+    width:44px;height:44px;border-radius:50%;background:var(--surface);border:2px solid var(--blue-light);
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:13px;color:var(--blue);margin-bottom:16px;position:relative;z-index:1;
+  }
+  .stage-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;
+    box-shadow:var(--shadow);min-height:170px;
+  }
+  .stage-card h4{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.3;}
+  .stage-card p{font-size:12.8px;color:var(--muted);line-height:1.55;}
+  .stage-time{
+    display:inline-block;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;
+    color:var(--gold);background:#FBF3E7;padding:4px 10px;border-radius:999px;
+  }
+
+  .payment-wrap{margin-top:52px;}
+  .payment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .payment-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);text-align:center;
+  }
+  .payment-pct{font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:38px;color:var(--blue);}
+  .payment-amt{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:16px;color:var(--navy);margin-top:6px;}
+  .payment-cond{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5;}
+
+  /* ---------- TERMS ---------- */
+  .terms-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;}
+  .terms-list li{
+    list-style:none;font-size:14.5px;color:var(--muted);line-height:1.65;position:relative;padding-left:26px;
+  }
+  .terms-list li::before{
+    content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;
+    background:var(--line-soft);border:1px solid var(--line);
+  }
+  .terms-list li::after{
+    content:"";position:absolute;left:4px;top:9px;width:6px;height:3px;border-left:2px solid var(--blue-light);
+    border-bottom:2px solid var(--blue-light);transform:rotate(-45deg);
+  }
+
+  /* ---------- SIGNATURE / FOOTER ---------- */
+  .sign-block{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px;}
+  .sign-card{border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;}
+  .sign-card .role{font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:14px;color:var(--navy);letter-spacing:.02em;}
+  .sign-card .space{height:70px;}
+  .sign-card .hint{font-size:12px;color:var(--muted-2);font-style:italic;}
+
+  footer{background:var(--navy);color:#B9CBE3;padding:42px 0;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-inner .brand{color:#fff;}
+  .footer-inner .brand span{color:var(--blue-light);}
+  .footer-links{display:flex;gap:24px;font-size:13.5px;flex-wrap:wrap;}
+  .footer-links a{text-decoration:none;color:#B9CBE3;}
+  .footer-links a:hover{color:#fff;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .pillars{grid-template-columns:1fr;}
+    .compass{grid-template-columns:1fr;}
+    .invest-grid{grid-template-columns:1fr;}
+    .summary-card{position:static;}
+    .roadmap-track{grid-template-columns:1fr;gap:22px;}
+    .roadmap-track::before{display:none;}
+    .stage-card{min-height:auto;}
+    .payment-grid{grid-template-columns:1fr;}
+    nav.primary-nav{display:none;}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px;}
+    section{padding:52px 0;}
+    .brand small{display:none;}
+    .pain-row{grid-template-columns:1fr;gap:10px;padding:20px 4px;}
+    .pain-row .module{justify-self:start;text-align:left;}
+    .pain-row .col-label{display:block;}
+    .package-body ul{grid-template-columns:1fr;}
+    .package-head{padding:20px;}
+    .terms-list{grid-template-columns:1fr;}
+    .sign-block{grid-template-columns:1fr;}
+    .flow-track{flex-wrap:wrap;gap:18px 8px;padding:24px 18px;}
+    .flow-connector{display:none;}
+    .flow-step{flex:1 1 27%;min-width:88px;}
+    .footer-inner{flex-direction:column;align-items:flex-start;}
+    .menu-toggle{display:block;}
+    .topbar-actions .btn-ghost{display:none;}
+  }
+  @media (max-width:520px){
+    .package-price .amount{font-size:20px;}
+    .flow-step{flex:1 1 40%;}
+    table.finance td, table.finance th{padding:11px 10px;font-size:13px;}
+    table.finance td.num, table.finance th.right{white-space:nowrap;}
+    table.finance tr.total td{font-size:14px;padding:14px 10px;}
+    table.finance tr.total td.num{font-size:16px;}
+    table.addons td, table.addons th{padding:11px 10px;font-size:12.5px;}
+    .compare-hint{display:block;}
+    .future-tags span{font-size:12px;padding:7px 12px;}
+    .compass{padding:22px 20px;}
+  }
+
+  /* ---------- MOBILE NAV DRAWER ---------- */
+  .mobile-nav{
+    display:none;position:fixed;inset:0;background:rgba(14,42,71,.5);z-index:80;
+  }
+  .mobile-nav.open{display:block;}
+  .mobile-nav-panel{
+    position:absolute;top:0;right:0;width:78%;max-width:320px;height:100%;background:#fff;
+    padding:26px 24px;box-shadow:-8px 0 30px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:6px;
+  }
+  .mobile-nav-panel a{
+    padding:14px 6px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line-soft);
+  }
+  .mobile-nav-close{align-self:flex-end;background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer;margin-bottom:10px;}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    .topbar, .mobile-nav, .flow, .btn{display:none !important;}
+    body{background:#fff;}
+    section{padding:22px 0;break-inside:avoid;}
+    .summary-card{position:static;}
+    .package, .stage-card, .info-card, table.finance, table.addons{box-shadow:none;border:1px solid #ccc;}
+    a{text-decoration:none;color:inherit;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Hestia <span>x</span> WaveAI</div>
+    <nav class="primary-nav">
+      <a href="#van-de">Vấn đề</a>
+      <a href="#giai-phap">Giải pháp</a>
+      <a href="#so-sanh">So sánh</a>
+      <a href="#dau-tu">Đầu tư</a>
+      <a href="#lo-trinh">Lộ trình</a>
+      <a href="#dieu-khoan">Điều khoản</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="mailto:info@waveai.vn">Liên hệ tư vấn</a>
+      <button class="btn btn-primary" onclick="window.print()">↓ Tải PDF</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-panel">
+    <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+    <a href="#van-de">Vấn đề</a>
+    <a href="#giai-phap">Giải pháp</a>
+    <a href="#so-sanh">So sánh</a>
+    <a href="#dau-tu">Đầu tư</a>
+    <a href="#lo-trinh">Lộ trình</a>
+    <a href="#dieu-khoan">Điều khoản</a>
+    <a href="mailto:info@waveai.vn" style="margin-top:14px;color:#1B4F8C;">Liên hệ tư vấn →</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Báo giá giải pháp · 19/08/2026</span>
+        <h1>Wave Agent —<br><em>Quản lý sản xuất</em><br>hợp nhất một nền tảng.</h1>
+        <p class="subtitle">Hệ thống quản lý sản xuất tinh gọn</p>
+        <p class="lede">Vật tư – BOM – Lệnh sản xuất – Kho vận – Mua hàng – Bán hàng, số hoá toàn bộ chuỗi vận hành để chủ doanh nghiệp nhìn thấy đúng số liệu, đúng thời điểm.</p>
+      </div>
+      <div class="info-cards">
+        <div class="info-card from">
+          <span class="tag">Đơn vị cung cấp</span>
+          <dl>
+            <dt>Công ty</dt><dd>TNHH Wave AI</dd>
+            <dt>Địa chỉ</dt><dd>68 Nguyễn Huệ, P. Sài Gòn, TP.HCM</dd>
+            <dt>Hotline</dt><dd>(+84) 933.68.22.78</dd>
+            <dt>Email</dt><dd>info@waveai.vn</dd>
+            <dt>Website</dt><dd>waveai.vn</dd>
+          </dl>
+        </div>
+        <div class="info-card to">
+          <span class="tag">Khách hàng nhận báo giá</span>
+          <dl>
+            <dt>Đơn vị</dt><dd class="placeholder">………………………………</dd>
+            <dt>Người liên hệ</dt><dd class="placeholder">………………………………</dd>
+            <dt>Điện thoại</dt><dd class="placeholder">………………………………</dd>
+            <dt>Ngày báo giá</dt><dd>19/08/2026</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div><h4>Sở hữu hạ tầng riêng</h4><p>Server độc lập, không multi-tenant — dữ liệu của bạn luôn nằm trong tầm kiểm soát của bạn.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-1a3.8 3.8 0 0 0-2.6-3.6"/><path d="M15.3 3.6a3.8 3.8 0 0 1 0 7.2"/></svg></div>
+        <div><h4>Đồng hành phát triển dài hạn</h4><p>Wave AI tiếp tục xây dựng thêm phân hệ mới khi doanh nghiệp mở rộng quy mô &amp; quy trình.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5l-2 5-4.5 2 2-5z"/></svg></div>
+        <div><h4>Toàn quyền lộ trình</h4><p>Không phụ thuộc chính sách giá hay tính năng thay đổi từ nhà cung cấp SaaS bên thứ ba.</p></div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-track">
+        <div class="flow-step"><div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg></div><span class="flow-label">Vật tư</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div><span class="flow-label">Định mức BOM</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg></div><span class="flow-label">Lệnh sản xuất</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-8h6v8"/></svg></div><span class="flow-label">Kho vận</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg></div><span class="flow-label">Mua hàng</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-step"><div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div><span class="flow-label">Bán hàng &amp; Báo cáo</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01. VẤN ĐỀ ============ -->
+<section id="van-de">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">01</span><span class="rule"></span></div>
+      <h2>Vấn đề doanh nghiệp &amp; cách Wave Agent giải quyết</h2>
+      <p>Wave Agent số hoá toàn bộ chuỗi Sản xuất – Kho vận – Mua hàng – Bán hàng trên một nền tảng duy nhất, giúp chủ doanh nghiệp nhìn thấy đúng số liệu, đúng thời điểm, để ra quyết định nhanh và chính xác hơn.</p>
+    </div>
+
+    <div class="pain-list">
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Không biết chính xác tồn kho ở đâu, còn bao nhiêu, khi cần vật tư luôn thiếu bất ngờ.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Danh sách vật tư &amp; Tồn kho phân bổ realtime theo từng kho, cảnh báo tồn dưới mức an toàn.</p></div>
+        <div class="module"><span class="module-chip">Kỹ thuật – Kho</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Định mức nguyên vật liệu (BOM) rời rạc trên Excel, dễ sai lệch khi sản phẩm có nhiều phiên bản.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Định mức BOM đa phiên bản, kiểm soát hao hụt, áp dụng tự động cho mọi lệnh sản xuất.</p></div>
+        <div class="module"><span class="module-chip">Kỹ thuật</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Lệnh sản xuất giao miệng/Zalo, không rõ tiến độ, không biết đã cấp phát đủ vật tư chưa.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Lệnh sản xuất số hoá: cấp phát – phát hành – theo dõi sản lượng thực tế theo từng ngày.</p></div>
+        <div class="module"><span class="module-chip">Vận hành</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Đơn hàng khách về gấp nhưng không biết sản xuất đủ hay thiếu, phải tự tổng hợp thủ công.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">SX theo đơn hàng: tự động đối chiếu tồn kho với đơn bán, sinh lệnh sản xuất cho phần thiếu.</p></div>
+        <div class="module"><span class="module-chip">Vận hành – Bán hàng</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Mua vật tư bị động, không kiểm soát được ai duyệt, duyệt lúc nào, mua của ai giá bao nhiêu.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Yêu cầu mua hàng (PR) &amp; Đơn mua hàng (PO) có luồng duyệt rõ ràng, gắn Nhà cung cấp.</p></div>
+        <div class="module"><span class="module-chip">Mua hàng</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Nhập – xuất – chuyển kho ghi sổ tay, cuối tháng đối chiếu lệch số, mất nhiều giờ kiểm kê.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Phiếu nhập/xuất/điều chuyển kho, Kiểm kê &amp; Điều chỉnh tồn có phê duyệt, Thẻ kho tra cứu tức thời.</p></div>
+        <div class="module"><span class="module-chip">Kho vận</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Chủ doanh nghiệp không có số liệu tổng quan để ra quyết định kịp thời.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Dashboard điều hành &amp; Báo cáo N-X-T, Báo cáo tổng hợp đa chiều (sản xuất, kho, mua – bán).</p></div>
+        <div class="module"><span class="module-chip">Ban điều hành</span></div>
+      </div>
+      <div class="pain-row">
+        <div><span class="col-label">Vấn đề đang gặp</span><p class="problem">Nhân sự nghỉ việc, đổi vai trò → rủi ro bảo mật vì ai cũng thao tác được mọi chức năng.</p></div>
+        <div><span class="col-label">Wave Agent giải quyết</span><p class="solution">Người dùng &amp; Vai trò phân quyền chi tiết theo từng module, kiểm soát Xem/Tạo/Sửa/Duyệt.</p></div>
+        <div class="module"><span class="module-chip">Quản trị hệ thống</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02. GIẢI PHÁP / GÓI ============ -->
+<section class="alt" id="giai-phap">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">02</span><span class="rule"></span></div>
+      <h2>Cơ cấu giải pháp theo gói tính năng</h2>
+      <p>Wave Agent được đóng gói theo 05 nhóm chức năng, tương ứng với 05 mắt xích quan trọng nhất trong vận hành sản xuất. Doanh nghiệp có thể triển khai trọn bộ để tối ưu chi phí, hoặc chọn từng gói theo mức độ ưu tiên.</p>
+    </div>
+
+    <div class="packages">
+      <div class="package">
+        <div class="package-head">
+          <div class="left">
+            <div class="package-num">01</div>
+            <div><h3>Nền tảng sản xuất thông minh</h3><div class="tagline">Chuẩn hoá dữ liệu kỹ thuật &amp; số hoá lệnh sản xuất</div></div>
+          </div>
+          <div class="package-price"><div class="amount">45.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+        </div>
+        <div class="package-body">
+          <ul>
+            <li>Danh sách vật tư: thêm thủ công, Import/Export hàng loạt, tra cứu &amp; lọc đa điều kiện</li>
+            <li>Xem tồn kho phân bổ theo từng kho, theo thời gian thực</li>
+            <li>Định mức BOM đa phiên bản, quản lý hao hụt &amp; ngày hiệu lực</li>
+            <li>Lệnh sản xuất: tạo lệnh, chuyển trạng thái, kiểm tra &amp; cấp phát vật tư, phát hành</li>
+            <li>Theo dõi &amp; ghi nhận sản lượng sản xuất thực tế theo từng ngày</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="package">
+        <div class="package-head">
+          <div class="left">
+            <div class="package-num">02</div>
+            <div><h3>Vận hành kho chính xác</h3><div class="tagline">Kiểm soát nhập – xuất – tồn không lệch số</div></div>
+          </div>
+          <div class="package-price"><div class="amount">35.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+        </div>
+        <div class="package-body">
+          <ul>
+            <li>Hàng chờ nhập &amp; Phiếu nhập kho: nhận hàng theo PO, cập nhật tồn tự động</li>
+            <li>Phiếu xuất kho cho sản xuất / bán hàng / nội bộ, có luồng duyệt</li>
+            <li>Điều chuyển kho giữa các kho/chi nhánh, đồng bộ tồn hai đầu</li>
+            <li>Kiểm kê định kỳ &amp; Điều chỉnh tồn có căn cứ, có phê duyệt</li>
+            <li>Thẻ kho tra cứu lịch sử theo mặt hàng; Báo cáo Nhập – Xuất – Tồn (N-X-T) theo kỳ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="package">
+        <div class="package-head">
+          <div class="left">
+            <div class="package-num">03</div>
+            <div><h3>Tối ưu chuỗi mua hàng</h3><div class="tagline">Mua đúng, mua đủ, minh bạch chi phí đầu vào</div></div>
+          </div>
+          <div class="package-price"><div class="amount">25.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+        </div>
+        <div class="package-body">
+          <ul>
+            <li>Yêu cầu mua hàng (PR): đề xuất, gửi duyệt / duyệt theo phân quyền</li>
+            <li>Đơn mua hàng (PO): tạo đơn trực tiếp hoặc từ PR, Import hàng loạt</li>
+            <li>Theo dõi tiến độ nhận hàng theo từng PO, liên kết Hàng chờ nhập</li>
+            <li>Quản lý Nhà cung cấp: hồ sơ, vật tư cung ứng, lịch sử giao dịch</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="package">
+        <div class="package-head">
+          <div class="left">
+            <div class="package-num">04</div>
+            <div><h3>Bán hàng &amp; sản xuất theo đơn</h3><div class="tagline">Giao đúng hạn, không hứa suông với khách hàng</div></div>
+          </div>
+          <div class="package-price"><div class="amount">30.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+        </div>
+        <div class="package-body">
+          <ul>
+            <li>Đơn hàng bán (SO): tạo đơn, gửi duyệt, xác nhận, hoàn thành</li>
+            <li>Quản lý Khách hàng: hồ sơ, lịch sử mua hàng</li>
+            <li>SX theo đơn hàng: đối chiếu tồn kho thực tế với đơn bán, tự động khoanh vùng thiếu hụt</li>
+            <li>Tạo lệnh sản xuất hàng loạt từ đơn hàng, liên kết trực tiếp tới Lệnh sản xuất &amp; nhập kho thành phẩm</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="package">
+        <div class="package-head">
+          <div class="left">
+            <div class="package-num">05</div>
+            <div><h3>Quản trị &amp; ra quyết định</h3><div class="tagline">Nhìn toàn cảnh doanh nghiệp trong một màn hình</div></div>
+          </div>
+          <div class="package-price"><div class="amount">20.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+        </div>
+        <div class="package-body">
+          <ul>
+            <li>Dashboard điều hành: tiến độ sản xuất, tỷ lệ hoàn thành kế hoạch, cảnh báo tồn an toàn</li>
+            <li>Trung tâm Thông báo realtime, liên kết trực tiếp tới chứng từ</li>
+            <li>Người dùng &amp; Vai trò: phân quyền chi tiết theo từng module (Xem/Tạo/Sửa/Duyệt)</li>
+            <li>Báo cáo tổng hợp đa chiều: sản xuất, kho, mua hàng, bán hàng theo tuần/tháng/quý/năm</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03. SO SÁNH MÔ HÌNH ============ -->
+<section id="so-sanh">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">03</span><span class="rule"></span></div>
+      <h2>SaaS thuê bao hay triển khai riêng — đâu là lựa chọn phù hợp?</h2>
+      <p>Thị trường có nhiều phần mềm quản lý sản xuất dạng SaaS (thuê bao theo tháng, chi phí khởi điểm thấp). Bảng dưới đây so sánh khách quan hai mô hình triển khai để doanh nghiệp tự đánh giá — không có mô hình nào tối ưu tuyệt đối cho mọi doanh nghiệp, chỉ có mô hình phù hợp với đúng giai đoạn phát triển.</p>
+    </div>
+
+    <div class="compare-scroll">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th class="crit">Tiêu chí</th>
+          <th class="saas">SaaS thuê bao (phổ biến trên thị trường)</th>
+          <th class="wave">Wave Agent (triển khai riêng)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="crit">Hạ tầng dữ liệu</td>
+          <td class="saas">Máy chủ dùng chung (multi-tenant), nhiều khách hàng cùng vận hành trên một hệ thống</td>
+          <td class="wave">Máy chủ riêng biệt, triển khai độc lập cho một doanh nghiệp duy nhất</td>
+        </tr>
+        <tr>
+          <td class="crit">Quyền sở hữu &amp; kiểm soát dữ liệu</td>
+          <td class="saas">Theo điều khoản của nhà cung cấp; xuất dữ liệu thường giới hạn định dạng</td>
+          <td class="wave">Doanh nghiệp toàn quyền sở hữu, sao lưu và xuất dữ liệu bất kỳ lúc nào</td>
+        </tr>
+        <tr>
+          <td class="crit">Chi phí ban đầu</td>
+          <td class="saas">Thấp, thường có gói dùng thử hoặc vài trăm nghìn đồng/tháng</td>
+          <td class="wave">Đầu tư một lần cao hơn, bao gồm license và triển khai trọn gói</td>
+        </tr>
+        <tr>
+          <td class="crit">Chi phí tích luỹ 3–5 năm</td>
+          <td class="saas">Tăng dần theo số lượng người dùng &amp; module, cộng dồn theo thời gian sử dụng</td>
+          <td class="wave">Cố định sau khoản đầu tư ban đầu, chỉ phát sinh phí bảo trì tuỳ chọn (15%/năm)</td>
+        </tr>
+        <tr>
+          <td class="crit">Tuỳ biến theo quy trình riêng</td>
+          <td class="saas">Giới hạn trong khuôn khổ tính năng có sẵn, khó điều chỉnh theo đặc thù vận hành</td>
+          <td class="wave">Tuỳ biến theo quy trình thực tế; đồng hành phát triển thêm phân hệ mới khi cần</td>
+        </tr>
+        <tr>
+          <td class="crit">Tốc độ triển khai ban đầu</td>
+          <td class="saas">Nhanh — đăng ký và sử dụng ngay</td>
+          <td class="wave">Cần khảo sát &amp; triển khai theo lộ trình (4–8 tuần)</td>
+        </tr>
+        <tr>
+          <td class="crit">Đồng hành chuyển đổi &amp; đào tạo</td>
+          <td class="saas">Chỉ cấp tài khoản sử dụng; doanh nghiệp tự đào tạo nhân sự, tự mày mò làm quen quy trình mới trên hệ thống</td>
+          <td class="wave">Đội ngũ kỹ thuật ERP của Wave AI trực tiếp đồng hành hướng dẫn, chuyển đổi quy trình cùng doanh nghiệp cho đến khi nhân sự tự vận hành thành thạo</td>
+        </tr>
+        <tr>
+          <td class="crit">Phù hợp nhất với</td>
+          <td class="saas">Phù hợp khi doanh nghiệp chấp nhận “thuê” một nền tảng dùng chung, ưu tiên chi phí thấp hơn quyền kiểm soát.</td>
+          <td class="wave">Doanh nghiệp xem dữ liệu vận hành — công thức sản xuất, giá vốn, hệ khách hàng — là tài sản cạnh tranh cần “sở hữu” riêng, và quy trình sẽ tiếp tục mở rộng theo quy mô.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="compare-hint">← Vuốt ngang để xem đầy đủ bảng so sánh trên di động</p>
+
+    <div class="compass">
+      <div class="lead">Câu hỏi không phải "giải pháp nào rẻ hơn", mà là "doanh nghiệp bạn đang ở giai đoạn nào".</div>
+      <div class="case">
+        <span class="tag">Nên cân nhắc SaaS thuê bao nếu</span>
+        <p>Doanh nghiệp chấp nhận “thuê” một nền tảng dùng chung, cần tài khoản sử dụng ngay với chi phí khởi điểm thấp, quy trình sản xuất chuẩn hoá không cần tuỳ biến, và đã có đội ngũ nhân sự tự vận hành, tự chuyển đổi lên hệ thống mới.</p>
+      </div>
+      <div class="case">
+        <span class="tag">Nên cân nhắc Wave Agent nếu</span>
+        <p>Doanh nghiệp muốn “sở hữu” hệ thống của riêng mình — xem dữ liệu vận hành là tài sản cạnh tranh cần kiểm soát, có quy trình đặc thù cần tuỳ biến, và muốn đội ngũ kỹ thuật ERP của Wave AI trực tiếp đồng hành hướng dẫn, chuyển đổi cho đến khi doanh nghiệp có thể tự vận hành.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04. ĐẦU TƯ ============ -->
+<section id="dau-tu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">04</span><span class="rule"></span></div>
+      <h2>Tổng hợp chi phí đầu tư</h2>
+      <p>Chi phí dưới đây là chi phí triển khai một lần (license + cấu hình + đào tạo cơ bản), áp dụng cho gói tiêu chuẩn tối đa 20 người dùng, chưa bao gồm VAT.</p>
+    </div>
+
+    <div class="invest-grid">
+      <div>
+        <table class="finance">
+          <thead><tr><th>Hạng mục</th><th class="right">Phạm vi</th><th class="right">Thành tiền (VNĐ)</th></tr></thead>
+          <tbody>
+            <tr><td>Gói 01 — Nền tảng sản xuất thông minh</td><td class="right">Trọn gói</td><td class="num right">45.000.000 ₫</td></tr>
+            <tr><td>Gói 02 — Vận hành kho chính xác</td><td class="right">Trọn gói</td><td class="num right">35.000.000 ₫</td></tr>
+            <tr><td>Gói 03 — Tối ưu chuỗi mua hàng</td><td class="right">Trọn gói</td><td class="num right">25.000.000 ₫</td></tr>
+            <tr><td>Gói 04 — Bán hàng &amp; sản xuất theo đơn</td><td class="right">Trọn gói</td><td class="num right">30.000.000 ₫</td></tr>
+            <tr><td>Gói 05 — Quản trị &amp; ra quyết định</td><td class="right">Trọn gói</td><td class="num right">20.000.000 ₫</td></tr>
+            <tr class="subtotal"><td>Tạm tính (05 gói)</td><td class="right"></td><td class="num right">155.000.000 ₫</td></tr>
+            <tr class="discount"><td>Ưu đãi triển khai trọn bộ 05 module (~17%)</td><td class="right"></td><td class="num right">− 26.000.000 ₫</td></tr>
+            <tr class="total"><td colspan="2">Tổng đầu tư trọn gói Wave Agent</td><td class="num right">129.000.000 ₫</td></tr>
+          </tbody>
+        </table>
+
+        <div class="addon-wrap">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;color:var(--navy);">Hạng mục phát sinh tuỳ chọn</h3>
+          <table class="addons">
+            <thead><tr><th>Hạng mục phát sinh (tuỳ chọn)</th><th>Đơn giá tham khảo</th></tr></thead>
+            <tbody>
+              <tr><td>Đào tạo chuyên sâu theo ca (onsite, 3–4 giờ/ca)</td><td class="price">3.000.000 ₫ / ca</td></tr>
+              <tr><td>Chuyển đổi &amp; làm sạch dữ liệu từ hệ thống cũ (Excel/ERP khác)</td><td class="price">Theo khối lượng thực tế</td></tr>
+              <tr><td>Tuỳ biến quy trình duyệt / báo cáo riêng theo đặc thù doanh nghiệp</td><td class="price">Báo giá riêng</td></tr>
+              <tr><td>Bổ sung người dùng vượt gói tiêu chuẩn (20 user)</td><td class="price">500.000 ₫ / user / năm</td></tr>
+              <tr><td>Kết nối API sang hệ thống kế toán / bán hàng khác</td><td class="price">Báo giá riêng</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="future-block">
+          <h3>Đồng hành phát triển theo đà mở rộng của doanh nghiệp</h3>
+          <p>Wave Agent không dừng lại ở 05 gói hiện tại. Khi hoạt động kinh doanh mở rộng, Wave AI tiếp tục đồng hành xây dựng thêm các phân hệ mới, tuỳ theo nhu cầu thực tế của doanh nghiệp tại từng thời điểm — được tư vấn &amp; báo giá riêng khi doanh nghiệp sẵn sàng, không bắt buộc trong gói hiện tại:</p>
+          <div class="future-tags">
+            <span>Kế toán &amp; tài chính</span>
+            <span>Nhân sự – Tiền lương</span>
+            <span>Bảo trì thiết bị (CMMS)</span>
+            <span>Giám sát máy móc (IoT)</span>
+            <span>Bán hàng đa kênh / TMĐT</span>
+            <span>Truy xuất nguồn gốc</span>
+          </div>
+        </div>
+
+        <div class="support-note">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V6l-8-3-8 3v6c0 6 8 10 8 10z"/></svg></div>
+          <p><b>Bảo trì &amp; hỗ trợ kỹ thuật:</b> Miễn phí bảo trì, cập nhật phiên bản và hỗ trợ kỹ thuật trong 12 tháng đầu kể từ ngày go-live. Từ năm thứ 2, phí duy trì bằng <b>15%/năm</b> trên giá trị license (~<b>19.000.000 ₫/năm</b>), bao gồm cập nhật tính năng mới, hỗ trợ hotline/email trong giờ hành chính và sao lưu dữ liệu định kỳ.</p>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <span class="label">Tổng đầu tư trọn gói</span>
+        <div class="big">129.000.000 ₫</div>
+        <div class="sub">Chưa bao gồm VAT · Hiệu lực 30 ngày</div>
+        <hr>
+        <div class="row"><span>Tạm tính 05 gói</span><b>155.000.000 ₫</b></div>
+        <div class="row"><span>Ưu đãi trọn bộ</span><b style="color:#F4B860;">− 26.000.000 ₫</b></div>
+        <div class="row"><span>Bảo trì năm 2 trở đi</span><b>19.000.000 ₫/năm</b></div>
+        <div class="badge">✓ Miễn phí bảo trì năm đầu tiên</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04. LỘ TRÌNH ============ -->
+<section class="alt" id="lo-trinh">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">05</span><span class="rule"></span></div>
+      <h2>Lộ trình triển khai dự kiến</h2>
+      <p>Thời gian triển khai trọn bộ 05 gói khoảng 8 – 10 tuần kể từ ngày ký hợp đồng, có thể rút ngắn nếu doanh nghiệp ưu tiên triển khai theo từng gói riêng lẻ.</p>
+    </div>
+
+    <div class="roadmap">
+      <div class="roadmap-track">
+        <div class="stage">
+          <div class="stage-dot">GĐ1</div>
+          <div class="stage-card">
+            <h4>Khảo sát &amp; khởi tạo nền tảng</h4>
+            <p>Thu thập dữ liệu vật tư/BOM hiện có, cấu hình kho, phân quyền ban đầu.</p>
+            <span class="stage-time">Tuần 1–2</span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot">GĐ2</div>
+          <div class="stage-card">
+            <h4>Triển khai Gói 01 &amp; Gói 02</h4>
+            <p>Nền tảng sản xuất (BOM, Lệnh SX) + Vận hành kho, kiểm thử song song với thực tế.</p>
+            <span class="stage-time">Tuần 3–5</span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot">GĐ3</div>
+          <div class="stage-card">
+            <h4>Triển khai Gói 03 &amp; Gói 04</h4>
+            <p>Mua hàng (PR/PO) và Bán hàng – SX theo đơn hàng, liên kết xuyên suốt.</p>
+            <span class="stage-time">Tuần 6–7</span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot">GĐ4</div>
+          <div class="stage-card">
+            <h4>Triển khai Gói 05 &amp; đào tạo</h4>
+            <p>Dashboard, phân quyền hoàn chỉnh; đào tạo theo từng vai trò người dùng.</p>
+            <span class="stage-time">Tuần 8</span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot">GĐ5</div>
+          <div class="stage-card">
+            <h4>UAT – Nghiệm thu – Go-live</h4>
+            <p>Chạy thử nghiệm thu (UAT), go-live chính thức, đồng hành Hypercare 2 tuần.</p>
+            <span class="stage-time">Tuần 9–10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="payment-wrap">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:18px;color:var(--navy);">Điều kiện &amp; tiến độ thanh toán</h3>
+      <div class="payment-grid">
+        <div class="payment-card">
+          <div class="payment-pct">40%</div>
+          <div class="payment-amt">51.600.000 ₫</div>
+          <div class="payment-cond">Ký kết hợp đồng &amp; khởi động dự án (kick-off)</div>
+        </div>
+        <div class="payment-card">
+          <div class="payment-pct">30%</div>
+          <div class="payment-amt">38.700.000 ₫</div>
+          <div class="payment-cond">Hoàn tất triển khai, nghiệm thu UAT thành công</div>
+        </div>
+        <div class="payment-card">
+          <div class="payment-pct">30%</div>
+          <div class="payment-amt">38.700.000 ₫</div>
+          <div class="payment-cond">Sau 30 ngày go-live chính thức, hệ thống vận hành ổn định</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05. ĐIỀU KHOẢN ============ -->
+<section id="dieu-khoan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="num">06</span><span class="rule"></span></div>
+      <h2>Điều khoản chung</h2>
+    </div>
+
+    <ul class="terms-list">
+      <li>Báo giá chưa bao gồm thuế Giá trị gia tăng (VAT 8–10% theo quy định hiện hành).</li>
+      <li>Báo giá có hiệu lực trong vòng 30 ngày kể từ ngày phát hành.</li>
+      <li>Phạm vi triển khai áp dụng cho 01 pháp nhân, tối đa 20 người dùng và 05 kho vật lý; vượt phạm vi này sẽ được báo giá bổ sung.</li>
+      <li>Dữ liệu và cấu hình riêng của doanh nghiệp thuộc quyền sở hữu của doanh nghiệp trong suốt thời gian sử dụng dịch vụ.</li>
+      <li>Hệ thống được triển khai trên hạ tầng server độc lập, không chia sẻ với bên thứ ba, đảm bảo an toàn và bảo mật tuyệt đối cho dữ liệu vận hành của doanh nghiệp.</li>
+      <li>Mọi thay đổi phạm vi (thêm module, tuỳ biến quy trình) sẽ được hai bên thống nhất bằng văn bản trước khi thực hiện.</li>
+      <li>Wave AI cam kết bảo mật thông tin và dữ liệu khách hàng theo chính sách bảo mật đã công bố.</li>
+    </ul>
+
+    <div class="sign-block">
+      <div class="sign-card">
+        <div class="role">ĐẠI DIỆN WAVE AI</div>
+        <div class="space"></div>
+        <div class="hint">(Ký, ghi rõ họ tên)</div>
+      </div>
+      <div class="sign-card">
+        <div class="role">ĐẠI DIỆN KHÁCH HÀNG</div>
+        <div class="space"></div>
+        <div class="hint">(Ký, ghi rõ họ tên)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="brand">Hestia <span>x</span> WaveAI</div>
+    <div class="footer-links">
+      <a href="https://waveai.vn">waveai.vn</a>
+      <a href="mailto:info@waveai.vn">info@waveai.vn</a>
+      <a href="tel:+84933682278">(+84) 933.68.22.78</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav drawer
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+  menuToggle.addEventListener('click', () => mobileNav.classList.add('open'));
+  mobileNavClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+  mobileNav.addEventListener('click', (e) => { if(e.target === mobileNav) mobileNav.classList.remove('open'); });
+  document.querySelectorAll('.mobile-nav-panel a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // Scrollspy active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav.primary-nav a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector('nav.primary-nav a[href="#'+entry.target.id+'"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+</script>
+
+</body>
+</html>
