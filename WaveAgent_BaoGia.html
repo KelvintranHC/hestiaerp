@@ -179,6 +179,8 @@
   table.compare td.crit{font-weight:700;color:var(--navy);background:var(--paper);font-size:13.5px;}
   table.compare td.saas{color:var(--muted);}
   table.compare td.wave{color:var(--ink);background:#F5F9FF;font-weight:500;}
+  .compare-label{display:none;}
+  .compare-mobile-legend{display:none;}
   .compass{
     margin-top:28px;background:var(--navy);border-radius:var(--radius);padding:28px 30px;color:#fff;
     display:grid;grid-template-columns:1fr 1fr;gap:24px;
@@ -249,8 +251,8 @@
   }
   .package-head .left{display:flex;align-items:center;gap:18px;}
   .package-num{
-    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:var(--navy);
-    background:var(--gold-light);width:46px;height:46px;border-radius:12px;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--navy);
+    background:var(--gold-light);min-width:46px;height:46px;padding:0 8px;border-radius:12px;
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
   .package-head h3{color:#fff;font-size:19px;font-weight:800;}
@@ -281,6 +283,10 @@
     background:var(--navy);color:#fff;font-weight:800;font-size:16px;padding:18px;
   }
   table.finance tr.total td.num{color:var(--gold-light);font-size:19px;}
+  table.finance .vat-note{
+    display:block;margin-top:6px;font-size:11.5px;font-weight:500;
+    color:rgba(255,255,255,.72);letter-spacing:.01em;
+  }
   th.right, td.right{text-align:right;}
 
   .summary-card{
@@ -289,8 +295,22 @@
     border-radius:18px;padding:30px 28px;color:#fff;box-shadow:var(--shadow-lg);
   }
   .summary-card .label{font-size:12px;color:#9FB4D0;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
-  .summary-card .big{font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:34px;color:#fff;margin-top:8px;line-height:1.1;}
-  .summary-card .sub{font-size:12.5px;color:#B9CBE3;margin-top:6px;}
+  .summary-card .price-block{margin-top:10px;}
+  .summary-card .price-old{
+    font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:18px;
+    color:#8FA6C4;text-decoration:line-through;text-decoration-thickness:1.5px;
+    letter-spacing:-0.01em;
+  }
+  .summary-card .big{
+    font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:34px;
+    color:var(--gold-light);margin-top:4px;line-height:1.1;
+  }
+  .summary-card .save-tag{
+    display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+    background:rgba(244,184,96,.18);border:1px solid rgba(244,184,96,.35);
+    color:#F4B860;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;
+  }
+  .summary-card .sub{font-size:12.5px;color:#B9CBE3;margin-top:10px;}
   .summary-card hr{border:none;border-top:1px solid rgba(255,255,255,.15);margin:22px 0;}
   .summary-card .row{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;color:#DCE7F5;}
   .summary-card .row b{color:#fff;}
@@ -306,6 +326,12 @@
   table.addons td{padding:14px 18px;font-size:14px;border-bottom:1px solid var(--line-soft);color:var(--muted);}
   table.addons tr:last-child td{border-bottom:none;}
   table.addons td.price{color:var(--navy);font-weight:600;white-space:nowrap;}
+  table.addons td.price.included{color:#1F7A4D;}
+  table.addons td.price.out{color:var(--gold);}
+  table.addons .out-scope{
+    display:inline-block;margin-left:4px;font-size:11.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.03em;color:var(--red);
+  }
 
   .support-note{
     margin-top:32px;background:#FBF3E7;border:1px solid #F0DFC0;border-radius:var(--radius);
@@ -341,7 +367,7 @@
   }
 
   .payment-wrap{margin-top:52px;}
-  .payment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
   .payment-card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:24px;box-shadow:var(--shadow);text-align:center;
@@ -411,9 +437,71 @@
     table.finance tr.total td{font-size:14px;padding:14px 10px;}
     table.finance tr.total td.num{font-size:16px;}
     table.addons td, table.addons th{padding:11px 10px;font-size:12.5px;}
-    .compare-hint{display:block;}
     .future-tags span{font-size:12px;padding:7px 12px;}
     .compass{padding:22px 20px;}
+  }
+
+  /* Comparison: card stack on mobile — dễ so sánh từng tiêu chí */
+  @media (max-width:820px){
+    .compare-scroll{
+      overflow:visible;box-shadow:none;border-radius:0;
+    }
+    .compare-hint{display:none !important;}
+    .compare-mobile-legend{
+      display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;
+    }
+    .compare-mobile-legend span{
+      display:inline-flex;align-items:center;gap:7px;
+      font-size:12px;font-weight:600;color:var(--muted);
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:999px;padding:6px 12px;
+    }
+    .compare-mobile-legend .dot{
+      width:8px;height:8px;border-radius:50%;flex-shrink:0;
+    }
+    .compare-mobile-legend .dot.saas{background:#8A93A6;}
+    .compare-mobile-legend .dot.wave{background:var(--navy);}
+    table.compare{
+      min-width:0;width:100%;border-collapse:separate;border-spacing:0 12px;
+      background:transparent;
+    }
+    table.compare thead{display:none;}
+    table.compare tbody{display:block;}
+    table.compare tr{
+      display:block;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      margin:0;
+    }
+    table.compare td{
+      display:block;width:100%;box-sizing:border-box;
+      border-bottom:1px solid var(--line-soft);
+      padding:14px 16px;
+    }
+    table.compare tr td:last-child{border-bottom:none;}
+    table.compare td.crit{
+      background:var(--navy);color:#fff;font-size:14.5px;font-weight:800;
+      padding:14px 16px;letter-spacing:-0.01em;
+    }
+    table.compare td.saas,
+    table.compare td.wave{
+      background:var(--surface);color:var(--ink);font-weight:400;font-size:13.5px;line-height:1.6;
+    }
+    table.compare td.wave{
+      background:#F5F9FF;
+      border-left:3px solid var(--navy);
+    }
+    .compare-label{
+      display:block;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10.5px;font-weight:700;letter-spacing:.04em;
+      text-transform:uppercase;margin-bottom:6px;
+    }
+    table.compare td.saas .compare-label{color:var(--muted-2);}
+    table.compare td.wave .compare-label{color:var(--navy);}
   }
 
   /* ---------- MOBILE NAV DRAWER ---------- */
@@ -500,9 +588,9 @@
         <div class="info-card to">
           <span class="tag">Khách hàng nhận báo giá</span>
           <dl>
-            <dt>Đơn vị</dt><dd class="placeholder">………………………………</dd>
-            <dt>Người liên hệ</dt><dd class="placeholder">………………………………</dd>
-            <dt>Điện thoại</dt><dd class="placeholder">………………………………</dd>
+            <dt>Đơn vị</dt><dd>Công ty TNHH Thời trang Hestia Việt Nam</dd>
+            <dt>Địa chỉ</dt><dd>Tầng 2 - Tòa nhà VOV, Số 7 Nguyễn Thị Minh Khai, Phường Sài Gòn, TP Hồ Chí Minh</dd>
+            <dt>Đại diện</dt><dd>Bà Trần Bích</dd>
             <dt>Ngày báo giá</dt><dd>19/08/2026</dd>
           </dl>
         </div>
@@ -516,7 +604,7 @@
       </div>
       <div class="pillar">
         <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-1a3.8 3.8 0 0 0-2.6-3.6"/><path d="M15.3 3.6a3.8 3.8 0 0 1 0 7.2"/></svg></div>
-        <div><h4>Đồng hành phát triển dài hạn</h4><p>Wave AI tiếp tục xây dựng thêm phân hệ mới khi doanh nghiệp mở rộng quy mô &amp; quy trình.</p></div>
+        <div><h4>Đồng hành phát triển dài hạn</h4><p>Wave AI tiếp tục xây dựng thêm module mới khi doanh nghiệp mở rộng quy mô &amp; quy trình.</p></div>
       </div>
       <div class="pillar">
         <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5l-2 5-4.5 2 2-5z"/></svg></div>
@@ -601,18 +689,18 @@
   <div class="wrap">
     <div class="section-head">
       <div class="kicker"><span class="num">02</span><span class="rule"></span></div>
-      <h2>Cơ cấu giải pháp theo gói tính năng</h2>
-      <p>Wave Agent được đóng gói theo 05 nhóm chức năng, tương ứng với 05 mắt xích quan trọng nhất trong vận hành sản xuất. Doanh nghiệp có thể triển khai trọn bộ để tối ưu chi phí, hoặc chọn từng gói theo mức độ ưu tiên.</p>
+      <h2>Cơ cấu giải pháp theo module tính năng</h2>
+      <p>Wave Agent được tổ chức thành 05 module chức năng, tương ứng với 05 mắt xích quan trọng nhất trong vận hành sản xuất. Doanh nghiệp có thể triển khai trọn bộ để tối ưu chi phí, hoặc chọn từng module theo mức độ ưu tiên.</p>
     </div>
 
     <div class="packages">
       <div class="package">
         <div class="package-head">
           <div class="left">
-            <div class="package-num">01</div>
+            <div class="package-num">M1</div>
             <div><h3>Nền tảng sản xuất thông minh</h3><div class="tagline">Chuẩn hoá dữ liệu kỹ thuật &amp; số hoá lệnh sản xuất</div></div>
           </div>
-          <div class="package-price"><div class="amount">45.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+          <div class="package-price"><div class="amount">15.000.000 ₫</div><div class="vat">Phân tích &amp; Triển khai</div></div>
         </div>
         <div class="package-body">
           <ul>
@@ -628,10 +716,10 @@
       <div class="package">
         <div class="package-head">
           <div class="left">
-            <div class="package-num">02</div>
+            <div class="package-num">M2</div>
             <div><h3>Vận hành kho chính xác</h3><div class="tagline">Kiểm soát nhập – xuất – tồn không lệch số</div></div>
           </div>
-          <div class="package-price"><div class="amount">35.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+          <div class="package-price"><div class="amount">15.000.000 ₫</div><div class="vat">Phân tích &amp; Triển khai</div></div>
         </div>
         <div class="package-body">
           <ul>
@@ -647,10 +735,10 @@
       <div class="package">
         <div class="package-head">
           <div class="left">
-            <div class="package-num">03</div>
+            <div class="package-num">M3</div>
             <div><h3>Tối ưu chuỗi mua hàng</h3><div class="tagline">Mua đúng, mua đủ, minh bạch chi phí đầu vào</div></div>
           </div>
-          <div class="package-price"><div class="amount">25.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+          <div class="package-price"><div class="amount">10.000.000 ₫</div><div class="vat">Phân tích &amp; Triển khai</div></div>
         </div>
         <div class="package-body">
           <ul>
@@ -665,10 +753,10 @@
       <div class="package">
         <div class="package-head">
           <div class="left">
-            <div class="package-num">04</div>
+            <div class="package-num">M4</div>
             <div><h3>Bán hàng &amp; sản xuất theo đơn</h3><div class="tagline">Giao đúng hạn, không hứa suông với khách hàng</div></div>
           </div>
-          <div class="package-price"><div class="amount">30.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+          <div class="package-price"><div class="amount">10.000.000 ₫</div><div class="vat">Phân tích &amp; Triển khai</div></div>
         </div>
         <div class="package-body">
           <ul>
@@ -683,10 +771,10 @@
       <div class="package">
         <div class="package-head">
           <div class="left">
-            <div class="package-num">05</div>
+            <div class="package-num">M5</div>
             <div><h3>Quản trị &amp; ra quyết định</h3><div class="tagline">Nhìn toàn cảnh doanh nghiệp trong một màn hình</div></div>
           </div>
-          <div class="package-price"><div class="amount">20.000.000 ₫</div><div class="vat">chưa gồm VAT</div></div>
+          <div class="package-price"><div class="amount">8.000.000 ₫</div><div class="vat">Phân tích &amp; Triển khai</div></div>
         </div>
         <div class="package-body">
           <ul>
@@ -710,6 +798,10 @@
       <p>Thị trường có nhiều phần mềm quản lý sản xuất dạng SaaS (thuê bao theo tháng, chi phí khởi điểm thấp). Bảng dưới đây so sánh khách quan hai mô hình triển khai để doanh nghiệp tự đánh giá — không có mô hình nào tối ưu tuyệt đối cho mọi doanh nghiệp, chỉ có mô hình phù hợp với đúng giai đoạn phát triển.</p>
     </div>
 
+    <div class="compare-mobile-legend" aria-hidden="true">
+      <span><i class="dot saas"></i> SaaS thuê bao</span>
+      <span><i class="dot wave"></i> Wave Agent</span>
+    </div>
     <div class="compare-scroll">
     <table class="compare">
       <thead>
@@ -722,43 +814,43 @@
       <tbody>
         <tr>
           <td class="crit">Hạ tầng dữ liệu</td>
-          <td class="saas">Máy chủ dùng chung (multi-tenant), nhiều khách hàng cùng vận hành trên một hệ thống</td>
-          <td class="wave">Máy chủ riêng biệt, triển khai độc lập cho một doanh nghiệp duy nhất</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Máy chủ dùng chung (multi-tenant), nhiều khách hàng cùng vận hành trên một hệ thống</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Máy chủ riêng biệt, triển khai độc lập cho một doanh nghiệp duy nhất</td>
         </tr>
         <tr>
           <td class="crit">Quyền sở hữu &amp; kiểm soát dữ liệu</td>
-          <td class="saas">Theo điều khoản của nhà cung cấp; xuất dữ liệu thường giới hạn định dạng</td>
-          <td class="wave">Doanh nghiệp toàn quyền sở hữu, sao lưu và xuất dữ liệu bất kỳ lúc nào</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Theo điều khoản của nhà cung cấp; xuất dữ liệu thường giới hạn định dạng</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Doanh nghiệp toàn quyền sở hữu, sao lưu và xuất dữ liệu bất kỳ lúc nào</td>
         </tr>
         <tr>
           <td class="crit">Chi phí ban đầu</td>
-          <td class="saas">Thấp, thường có gói dùng thử hoặc vài trăm nghìn đồng/tháng</td>
-          <td class="wave">Đầu tư một lần cao hơn, bao gồm license và triển khai trọn gói</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Thấp, thường có bản dùng thử hoặc vài trăm nghìn đồng/tháng</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Đầu tư một lần: khảo sát, phân tích nghiệp vụ &amp; triển khai trọn bộ theo quy trình thực tế</td>
         </tr>
         <tr>
           <td class="crit">Chi phí tích luỹ 3–5 năm</td>
-          <td class="saas">Tăng dần theo số lượng người dùng &amp; module, cộng dồn theo thời gian sử dụng</td>
-          <td class="wave">Cố định sau khoản đầu tư ban đầu, chỉ phát sinh phí bảo trì tuỳ chọn (15%/năm)</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Tăng dần theo số lượng người dùng &amp; module, cộng dồn theo thời gian sử dụng</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>6 tháng đầu miễn phí vận hành; từ tháng 7 trở đi chỉ phí server + bảo trì cố định (~19,8 triệu/năm), không tăng theo thời gian</td>
         </tr>
         <tr>
           <td class="crit">Tuỳ biến theo quy trình riêng</td>
-          <td class="saas">Giới hạn trong khuôn khổ tính năng có sẵn, khó điều chỉnh theo đặc thù vận hành</td>
-          <td class="wave">Tuỳ biến theo quy trình thực tế; đồng hành phát triển thêm phân hệ mới khi cần</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Giới hạn trong khuôn khổ tính năng có sẵn, khó điều chỉnh theo đặc thù vận hành</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Tuỳ biến theo quy trình thực tế; đồng hành phát triển thêm module mới khi cần</td>
         </tr>
         <tr>
           <td class="crit">Tốc độ triển khai ban đầu</td>
-          <td class="saas">Nhanh — đăng ký và sử dụng ngay</td>
-          <td class="wave">Cần khảo sát &amp; triển khai theo lộ trình (4–8 tuần)</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Nhanh — đăng ký và sử dụng ngay</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Cần khảo sát &amp; triển khai theo lộ trình (4–6 tuần)</td>
         </tr>
         <tr>
           <td class="crit">Đồng hành chuyển đổi &amp; đào tạo</td>
-          <td class="saas">Chỉ cấp tài khoản sử dụng; doanh nghiệp tự đào tạo nhân sự, tự mày mò làm quen quy trình mới trên hệ thống</td>
-          <td class="wave">Đội ngũ kỹ thuật ERP của Wave AI trực tiếp đồng hành hướng dẫn, chuyển đổi quy trình cùng doanh nghiệp cho đến khi nhân sự tự vận hành thành thạo</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Chỉ cấp tài khoản sử dụng; doanh nghiệp tự đào tạo nhân sự, tự mày mò làm quen quy trình mới trên hệ thống</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Đội ngũ kỹ thuật ERP của Wave AI trực tiếp đồng hành hướng dẫn, chuyển đổi quy trình cùng doanh nghiệp cho đến khi nhân sự tự vận hành thành thạo</td>
         </tr>
         <tr>
           <td class="crit">Phù hợp nhất với</td>
-          <td class="saas">Phù hợp khi doanh nghiệp chấp nhận “thuê” một nền tảng dùng chung, ưu tiên chi phí thấp hơn quyền kiểm soát.</td>
-          <td class="wave">Doanh nghiệp xem dữ liệu vận hành — công thức sản xuất, giá vốn, hệ khách hàng — là tài sản cạnh tranh cần “sở hữu” riêng, và quy trình sẽ tiếp tục mở rộng theo quy mô.</td>
+          <td class="saas"><span class="compare-label">SaaS thuê bao</span>Phù hợp khi doanh nghiệp chấp nhận “thuê” một nền tảng dùng chung, ưu tiên chi phí thấp hơn quyền kiểm soát.</td>
+          <td class="wave"><span class="compare-label">Wave Agent</span>Doanh nghiệp xem dữ liệu vận hành — công thức sản xuất, giá vốn, hệ khách hàng — là tài sản cạnh tranh cần “sở hữu” riêng, và quy trình sẽ tiếp tục mở rộng theo quy mô.</td>
         </tr>
       </tbody>
     </table>
@@ -785,7 +877,7 @@
     <div class="section-head">
       <div class="kicker"><span class="num">04</span><span class="rule"></span></div>
       <h2>Tổng hợp chi phí đầu tư</h2>
-      <p>Chi phí dưới đây là chi phí triển khai một lần (license + cấu hình + đào tạo cơ bản), áp dụng cho gói tiêu chuẩn tối đa 20 người dùng, chưa bao gồm VAT.</p>
+      <p>Chi phí dưới đây là chi phí triển khai một lần: bao gồm khảo sát &amp; phân tích nghiệp vụ vận hành hiện tại của doanh nghiệp, tinh chỉnh hệ thống theo đúng quy trình thực tế, và đồng hành chuyển đổi dữ liệu từ Excel lên hệ thống.</p>
     </div>
 
     <div class="invest-grid">
@@ -793,34 +885,47 @@
         <table class="finance">
           <thead><tr><th>Hạng mục</th><th class="right">Phạm vi</th><th class="right">Thành tiền (VNĐ)</th></tr></thead>
           <tbody>
-            <tr><td>Gói 01 — Nền tảng sản xuất thông minh</td><td class="right">Trọn gói</td><td class="num right">45.000.000 ₫</td></tr>
-            <tr><td>Gói 02 — Vận hành kho chính xác</td><td class="right">Trọn gói</td><td class="num right">35.000.000 ₫</td></tr>
-            <tr><td>Gói 03 — Tối ưu chuỗi mua hàng</td><td class="right">Trọn gói</td><td class="num right">25.000.000 ₫</td></tr>
-            <tr><td>Gói 04 — Bán hàng &amp; sản xuất theo đơn</td><td class="right">Trọn gói</td><td class="num right">30.000.000 ₫</td></tr>
-            <tr><td>Gói 05 — Quản trị &amp; ra quyết định</td><td class="right">Trọn gói</td><td class="num right">20.000.000 ₫</td></tr>
-            <tr class="subtotal"><td>Tạm tính (05 gói)</td><td class="right"></td><td class="num right">155.000.000 ₫</td></tr>
-            <tr class="discount"><td>Ưu đãi triển khai trọn bộ 05 module (~17%)</td><td class="right"></td><td class="num right">− 26.000.000 ₫</td></tr>
-            <tr class="total"><td colspan="2">Tổng đầu tư trọn gói Wave Agent</td><td class="num right">129.000.000 ₫</td></tr>
+            <tr><td>Module 1 — Nền tảng sản xuất thông minh</td><td class="right">Phân tích &amp; Triển khai</td><td class="num right">15.000.000 ₫</td></tr>
+            <tr><td>Module 2 — Vận hành kho chính xác</td><td class="right">Phân tích &amp; Triển khai</td><td class="num right">15.000.000 ₫</td></tr>
+            <tr><td>Module 3 — Tối ưu chuỗi mua hàng</td><td class="right">Phân tích &amp; Triển khai</td><td class="num right">10.000.000 ₫</td></tr>
+            <tr><td>Module 4 — Bán hàng &amp; sản xuất theo đơn</td><td class="right">Phân tích &amp; Triển khai</td><td class="num right">10.000.000 ₫</td></tr>
+            <tr><td>Module 5 — Quản trị &amp; ra quyết định</td><td class="right">Phân tích &amp; Triển khai</td><td class="num right">8.000.000 ₫</td></tr>
+            <tr class="subtotal"><td>Tạm tính (05 module)</td><td class="right"></td><td class="num right">58.000.000 ₫</td></tr>
+            <tr class="discount"><td>Ưu đãi triển khai trọn bộ 05 module (10%)</td><td class="right"></td><td class="num right">− 5.800.000 ₫</td></tr>
+            <tr class="total"><td colspan="2">Chi phí triển khai ban đầu (setup)</td><td class="num right">52.200.000 ₫</td></tr>
           </tbody>
         </table>
 
         <div class="addon-wrap">
-          <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;color:var(--navy);">Hạng mục phát sinh tuỳ chọn</h3>
-          <table class="addons">
-            <thead><tr><th>Hạng mục phát sinh (tuỳ chọn)</th><th>Đơn giá tham khảo</th></tr></thead>
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;color:var(--navy);">Chi phí vận hành hàng năm</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Áp dụng miễn phí toàn bộ 6 tháng đầu kể từ ngày khởi động triển khai. Từ tháng thứ 7 trở đi, chi phí giữ nguyên cố định — không tăng theo thời gian sử dụng.</p>
+          <table class="finance">
+            <thead><tr><th>Hạng mục</th><th class="right">6 tháng đầu</th><th class="right">Gia hạn 1 năm</th></tr></thead>
             <tbody>
-              <tr><td>Đào tạo chuyên sâu theo ca (onsite, 3–4 giờ/ca)</td><td class="price">3.000.000 ₫ / ca</td></tr>
-              <tr><td>Chuyển đổi &amp; làm sạch dữ liệu từ hệ thống cũ (Excel/ERP khác)</td><td class="price">Theo khối lượng thực tế</td></tr>
-              <tr><td>Tuỳ biến quy trình duyệt / báo cáo riêng theo đặc thù doanh nghiệp</td><td class="price">Báo giá riêng</td></tr>
-              <tr><td>Bổ sung người dùng vượt gói tiêu chuẩn (20 user)</td><td class="price">500.000 ₫ / user / năm</td></tr>
-              <tr><td>Kết nối API sang hệ thống kế toán / bán hàng khác</td><td class="price">Báo giá riêng</td></tr>
+              <tr><td>Server &amp; hạ tầng riêng (dedicated)</td><td class="right">Miễn phí</td><td class="num right">12.000.000 ₫/năm</td></tr>
+              <tr><td>Bảo trì &amp; hỗ trợ kỹ thuật (15% giá trị triển khai)</td><td class="right">Miễn phí</td><td class="num right">7.830.000 ₫/năm</td></tr>
+              <tr class="total"><td>Tổng chi phí vận hành</td><td class="right">—</td><td class="num right">19.830.000 ₫/năm<span class="vat-note">Chưa bao gồm thuế GTGT</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="addon-wrap">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;color:var(--navy);">Phạm vi &amp; mở rộng triển khai</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Các hạng mục dưới đây thuộc phạm vi triển khai, không phải chi phí ẩn phát sinh ngoài dự kiến.</p>
+          <table class="addons">
+            <thead><tr><th>Hạng mục</th><th>Áp dụng</th></tr></thead>
+            <tbody>
+              <tr><td>Chuyển đổi dữ liệu từ Excel / hệ thống hiện tại lên Wave Agent</td><td class="price included">Đã bao gồm</td></tr>
+              <tr><td>Tuỳ biến quy trình duyệt, biểu mẫu, báo cáo theo đúng đặc thù vận hành</td><td class="price included">Đã bao gồm</td></tr>
+              <tr><td>Đào tạo nhân sự vận hành hệ thống</td><td class="price included">Đã bao gồm</td></tr>
+              <tr><td>Kết nối API sang hệ thống khác <span class="out-scope">ngoài phạm vi chuẩn</span></td><td class="price out">Báo giá riêng</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="future-block">
           <h3>Đồng hành phát triển theo đà mở rộng của doanh nghiệp</h3>
-          <p>Wave Agent không dừng lại ở 05 gói hiện tại. Khi hoạt động kinh doanh mở rộng, Wave AI tiếp tục đồng hành xây dựng thêm các phân hệ mới, tuỳ theo nhu cầu thực tế của doanh nghiệp tại từng thời điểm — được tư vấn &amp; báo giá riêng khi doanh nghiệp sẵn sàng, không bắt buộc trong gói hiện tại:</p>
+          <p>Wave Agent không dừng lại ở 05 module hiện tại. Khi hoạt động kinh doanh mở rộng, Wave AI tiếp tục đồng hành xây dựng thêm các module mới, tuỳ theo nhu cầu thực tế của doanh nghiệp tại từng thời điểm — được tư vấn &amp; báo giá riêng khi doanh nghiệp sẵn sàng, không bắt buộc trong phạm vi hiện tại:</p>
           <div class="future-tags">
             <span>Kế toán &amp; tài chính</span>
             <span>Nhân sự – Tiền lương</span>
@@ -833,19 +938,23 @@
 
         <div class="support-note">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V6l-8-3-8 3v6c0 6 8 10 8 10z"/></svg></div>
-          <p><b>Bảo trì &amp; hỗ trợ kỹ thuật:</b> Miễn phí bảo trì, cập nhật phiên bản và hỗ trợ kỹ thuật trong 12 tháng đầu kể từ ngày go-live. Từ năm thứ 2, phí duy trì bằng <b>15%/năm</b> trên giá trị license (~<b>19.000.000 ₫/năm</b>), bao gồm cập nhật tính năng mới, hỗ trợ hotline/email trong giờ hành chính và sao lưu dữ liệu định kỳ.</p>
+          <p><b>Chính sách vận hành:</b> Miễn phí server dedicated và bảo trì kỹ thuật trong <b>6 tháng đầu</b> kể từ ngày khởi động triển khai. Từ tháng thứ 7, phí vận hành cố định <b>19.830.000 ₫/năm</b> (server 12 triệu + bảo trì 15% giá trị triển khai = 7,83 triệu) — không tăng theo thời gian sử dụng.</p>
         </div>
       </div>
 
       <div class="summary-card">
-        <span class="label">Tổng đầu tư trọn gói</span>
-        <div class="big">129.000.000 ₫</div>
-        <div class="sub">Chưa bao gồm VAT · Hiệu lực 30 ngày</div>
+        <span class="label">Chi phí triển khai ban đầu</span>
+        <div class="price-block">
+          <div class="price-old">58.000.000 ₫</div>
+          <div class="big">52.200.000 ₫</div>
+          <div class="save-tag">Tiết kiệm 5.800.000 ₫ · Ưu đãi 10%</div>
+        </div>
+        <div class="sub">Không chịu thuế GTGT · Hiệu lực 30 ngày</div>
         <hr>
-        <div class="row"><span>Tạm tính 05 gói</span><b>155.000.000 ₫</b></div>
-        <div class="row"><span>Ưu đãi trọn bộ</span><b style="color:#F4B860;">− 26.000.000 ₫</b></div>
-        <div class="row"><span>Bảo trì năm 2 trở đi</span><b>19.000.000 ₫/năm</b></div>
-        <div class="badge">✓ Miễn phí bảo trì năm đầu tiên</div>
+        <div class="row"><span>Tạm tính 05 module</span><b>58.000.000 ₫</b></div>
+        <div class="row"><span>Ưu đãi trọn bộ 10%</span><b style="color:#F4B860;">− 5.800.000 ₫</b></div>
+        <div class="row"><span>Vận hành từ tháng 7</span><b>19.830.000 ₫/năm</b></div>
+        <div class="badge">✓ Miễn phí vận hành 6 tháng đầu</div>
       </div>
     </div>
   </div>
@@ -857,7 +966,7 @@
     <div class="section-head">
       <div class="kicker"><span class="num">05</span><span class="rule"></span></div>
       <h2>Lộ trình triển khai dự kiến</h2>
-      <p>Thời gian triển khai trọn bộ 05 gói khoảng 8 – 10 tuần kể từ ngày ký hợp đồng, có thể rút ngắn nếu doanh nghiệp ưu tiên triển khai theo từng gói riêng lẻ.</p>
+      <p>Thời gian triển khai trọn bộ 05 module khoảng 4 – 6 tuần kể từ ngày ký hợp đồng, có thể rút ngắn nếu doanh nghiệp ưu tiên triển khai theo từng module riêng lẻ.</p>
     </div>
 
     <div class="roadmap">
@@ -867,31 +976,31 @@
           <div class="stage-card">
             <h4>Khảo sát &amp; khởi tạo nền tảng</h4>
             <p>Thu thập dữ liệu vật tư/BOM hiện có, cấu hình kho, phân quyền ban đầu.</p>
-            <span class="stage-time">Tuần 1–2</span>
+            <span class="stage-time">Tuần 1</span>
           </div>
         </div>
         <div class="stage">
           <div class="stage-dot">GĐ2</div>
           <div class="stage-card">
-            <h4>Triển khai Gói 01 &amp; Gói 02</h4>
+            <h4>Triển khai Module 1 &amp; Module 2</h4>
             <p>Nền tảng sản xuất (BOM, Lệnh SX) + Vận hành kho, kiểm thử song song với thực tế.</p>
-            <span class="stage-time">Tuần 3–5</span>
+            <span class="stage-time">Tuần 2</span>
           </div>
         </div>
         <div class="stage">
           <div class="stage-dot">GĐ3</div>
           <div class="stage-card">
-            <h4>Triển khai Gói 03 &amp; Gói 04</h4>
+            <h4>Triển khai Module 3 &amp; Module 4</h4>
             <p>Mua hàng (PR/PO) và Bán hàng – SX theo đơn hàng, liên kết xuyên suốt.</p>
-            <span class="stage-time">Tuần 6–7</span>
+            <span class="stage-time">Tuần 3–4</span>
           </div>
         </div>
         <div class="stage">
           <div class="stage-dot">GĐ4</div>
           <div class="stage-card">
-            <h4>Triển khai Gói 05 &amp; đào tạo</h4>
+            <h4>Triển khai Module 5 &amp; đào tạo</h4>
             <p>Dashboard, phân quyền hoàn chỉnh; đào tạo theo từng vai trò người dùng.</p>
-            <span class="stage-time">Tuần 8</span>
+            <span class="stage-time">Tuần 5</span>
           </div>
         </div>
         <div class="stage">
@@ -899,7 +1008,7 @@
           <div class="stage-card">
             <h4>UAT – Nghiệm thu – Go-live</h4>
             <p>Chạy thử nghiệm thu (UAT), go-live chính thức, đồng hành Hypercare 2 tuần.</p>
-            <span class="stage-time">Tuần 9–10</span>
+            <span class="stage-time">Tuần 6</span>
           </div>
         </div>
       </div>
@@ -909,19 +1018,14 @@
       <h3 style="font-size:17px;font-weight:700;margin-bottom:18px;color:var(--navy);">Điều kiện &amp; tiến độ thanh toán</h3>
       <div class="payment-grid">
         <div class="payment-card">
-          <div class="payment-pct">40%</div>
-          <div class="payment-amt">51.600.000 ₫</div>
+          <div class="payment-pct">50%</div>
+          <div class="payment-amt">26.100.000 ₫</div>
           <div class="payment-cond">Ký kết hợp đồng &amp; khởi động dự án (kick-off)</div>
         </div>
         <div class="payment-card">
-          <div class="payment-pct">30%</div>
-          <div class="payment-amt">38.700.000 ₫</div>
-          <div class="payment-cond">Hoàn tất triển khai, nghiệm thu UAT thành công</div>
-        </div>
-        <div class="payment-card">
-          <div class="payment-pct">30%</div>
-          <div class="payment-amt">38.700.000 ₫</div>
-          <div class="payment-cond">Sau 30 ngày go-live chính thức, hệ thống vận hành ổn định</div>
+          <div class="payment-pct">50%</div>
+          <div class="payment-amt">26.100.000 ₫</div>
+          <div class="payment-cond">Hoàn tất triển khai, nghiệm thu UAT thành công &amp; go-live</div>
         </div>
       </div>
     </div>
@@ -937,9 +1041,10 @@
     </div>
 
     <ul class="terms-list">
-      <li>Báo giá chưa bao gồm thuế Giá trị gia tăng (VAT 8–10% theo quy định hiện hành).</li>
+      <li>Chi phí triển khai ban đầu không chịu thuế GTGT. Chi phí vận hành hàng năm chưa bao gồm thuế GTGT.</li>
       <li>Báo giá có hiệu lực trong vòng 30 ngày kể từ ngày phát hành.</li>
-      <li>Phạm vi triển khai áp dụng cho 01 pháp nhân, tối đa 20 người dùng và 05 kho vật lý; vượt phạm vi này sẽ được báo giá bổ sung.</li>
+      <li>Chi phí triển khai một lần bao gồm khảo sát &amp; phân tích nghiệp vụ, tinh chỉnh theo quy trình thực tế, và đồng hành chuyển đổi dữ liệu từ Excel lên hệ thống.</li>
+      <li>Chi phí vận hành (server dedicated + bảo trì) được miễn phí trong 6 tháng đầu kể từ ngày khởi động triển khai; từ tháng thứ 7 trở đi áp dụng mức cố định theo báo giá, không tăng theo thời gian sử dụng.</li>
       <li>Dữ liệu và cấu hình riêng của doanh nghiệp thuộc quyền sở hữu của doanh nghiệp trong suốt thời gian sử dụng dịch vụ.</li>
       <li>Hệ thống được triển khai trên hạ tầng server độc lập, không chia sẻ với bên thứ ba, đảm bảo an toàn và bảo mật tuyệt đối cho dữ liệu vận hành của doanh nghiệp.</li>
       <li>Mọi thay đổi phạm vi (thêm module, tuỳ biến quy trình) sẽ được hai bên thống nhất bằng văn bản trước khi thực hiện.</li>
